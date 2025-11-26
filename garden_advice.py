@@ -1,59 +1,62 @@
-# garden_advice.py
+def get_advice_data():
+    """
+    Returns a dictionary containing gardening advice for each month.
 
-"""
-Garden Advice App
------------------
-This script gives gardening advice based on the month and the season.
+    Structure:
+        {
+            "january": "Advice text",
+            "february": "Advice text",
+            ...
+        }
+    """
+    return {
+        "january": "Start planning your garden layout and order seeds.",
+        "february": "Begin indoor seed starting for early crops.",
+        "march": "Prepare garden beds and start planting cool-weather crops.",
+        "april": "Plant potatoes, onions, and hardy vegetables.",
+        "may": "Transplant seedlings outdoors after frost risk.",
+        "june": "Water regularly and mulch to retain soil moisture.",
+        "july": "Prune bushes and protect plants from heat stress.",
+        "august": "Start fall crops and continue harvesting vegetables.",
+        "september": "Collect seeds and prepare soil for fall planting.",
+        "october": "Plant garlic and clean up fallen leaves.",
+        "november": "Protect plants from frost and prepare compost.",
+        "december": "Review your gardening notes and plan for next year."
+    }
 
-TODO:
-- Add proper documentation for each function.
-- Replace hardcoded month-to-season mapping with a reusable data structure.
-- Refactor repeated logic to make the code cleaner.
-- Optional: Add support for different climate zones in the future.
-"""
-
-# Hardcoded month and season advice dictionary
-# TODO: Move this dictionary into a separate function or config file.
-ADVICE = {
-    "January": "Prepare soil and plan your garden layout.",
-    "February": "Start early seedlings indoors.",
-    "March": "Plant cool-season crops like spinach and lettuce.",
-    "April": "Great time to plant herbs and prune shrubs.",
-    "May": "Plant warm-weather crops such as tomatoes.",
-    "June": "Mulch your garden and water regularly.",
-    "July": "Watch for pests and harvest early crops.",
-    "August": "Continue harvesting and start fall crops.",
-    "September": "Plant garlic and prepare soil for next season.",
-    "October": "Rake leaves and add them to compost.",
-    "November": "Protect plants from frost.",
-    "December": "Clean tools and plan next year's garden."
-}
 
 def get_garden_advice(month):
     """
-    Returns gardening advice for a given month.
+    Returns gardening advice based on the given month.
 
-    TODO:
-    - Add error handling for invalid months.
-    - Improve documentation to explain expected input format.
+    Parameters:
+        month (str): The name of the month (e.g., "March", "march").
+
+    Returns:
+        str: Gardening advice for the specified month.
+
+    Raises:
+        ValueError: If the month is not a valid month name.
     """
-    month = month.capitalize()
-    if month in ADVICE:
-        return ADVICE[month]
-    else:
-        return "No advice available for this month."
+    if not isinstance(month, str):
+        raise ValueError("Month must be a string.")
 
-def main():
-    """
-    Main program loop.
+    month = month.lower().strip()
 
-    TODO:
-    - Refactor input() into a separate function for better testability.
-    - Add unit tests in the future.
-    """
-    print("Welcome to the Garden Advice App!")
-    month = input("Enter a month to receive gardening advice: ")
-    print(get_garden_advice(month))
+    advice_data = get_advice_data()
 
+    if month not in advice_data:
+        raise ValueError(
+            f"Invalid month '{month}'. Please enter a valid month name."
+        )
+
+    return advice_data[month]
+
+
+# Example usage (optional)
 if __name__ == "__main__":
-    main()
+    try:
+        user_month = input("Enter a month for gardening advice: ")
+        print(get_garden_advice(user_month))
+    except ValueError as e:
+        print("Error:", e)
